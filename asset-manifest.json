@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/marinov/static/css/main.5d50e13c.css",
+    "main.js": "/marinov/static/js/main.cda34d7e.js",
+    "static/js/453.4f3dacdb.chunk.js": "/marinov/static/js/453.4f3dacdb.chunk.js",
+    "static/media/logo.svg": "/marinov/static/media/logo.6ce24c58023cc2f8fd88fe9d219db6c6.svg",
+    "index.html": "/marinov/index.html",
+    "main.5d50e13c.css.map": "/marinov/static/css/main.5d50e13c.css.map",
+    "main.cda34d7e.js.map": "/marinov/static/js/main.cda34d7e.js.map",
+    "453.4f3dacdb.chunk.js.map": "/marinov/static/js/453.4f3dacdb.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.5d50e13c.css",
+    "static/js/main.cda34d7e.js"
+  ]
+}
