@@ -10,11 +10,28 @@ import LayoutSection from './components/util/layout';
 import ContactForm from './components/util/form';
 import Services from './components/services';
 import Promotions from './components/promotion';
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Box } from '@mui/material';
+import PartnersList from './components/util/list/PartnersList';
+import { Route, useLocation } from 'wouter';
+import Home from './components/home';
+import PromotionsList from './components/util/list/PromotionList';
+import ProductsList from './components/util/list/ProductsList';
+import ServicesList from './components/util/list/ServicesList';
+import AboutUs from './components/about-us';
+import Team from './components/header3';
 
 
 function App() {
+
+
+  const [location] = useLocation(); // current path
+
+  const [currentPage, setCurrentPage] = useState('home');
+
+  // useEffect(() => {
+
+  // }, [currentPage])
 
   const homeRef = useRef(null);
   const aboutRef = useRef(null);
@@ -43,7 +60,30 @@ function App() {
 
   return (
     <div className="App" style={{maxWidth: '100%', backgroundColor: '#F9F5EB'}}>
-      <Navbar onNavigate={scrollTo} refs={{
+      {
+        location === '/' ?
+        <></> :
+        <Navbar onNavigate={scrollTo} refs={{
+              contactRef,
+              aboutRef,
+              servicesRef,
+              contactRef,
+              promotionsRef,
+              header2Ref,
+              header3Ref
+            }} />
+      }
+      <Route path="/" component={Home} />
+      <Route path="/partners" component={PartnersList} />
+      <Route path={'/postings'} component={PromotionsList}/>
+      <Route path={'/products'} component={ProductsList} />
+      <Route path={'/services'} component={ServicesList} />
+      <Route path={'/about-us'} component={AboutUs} />
+      <Route path={'/contact-us'} component={ContactUs} />
+      <Route path={'/team'} component={Team} />
+
+    <Footer />
+      {/* <Navbar onNavigate={scrollTo} refs={{
         contactRef,
         aboutRef,
         servicesRef,
@@ -52,14 +92,30 @@ function App() {
         header2Ref,
         header3Ref
       }} />
-      <LayoutSection ref={aboutRef} />
+      {
+        currentPage === 'partners' ?
+        <PartnersList /> :
+        <>
+          <LayoutSection ref={aboutRef} />
+      <Products ref={servicesRef} />
+      <Services />
+      <Promotions ref={promotionsRef} />
+      <Component2 ref={header2Ref} setCurrentPage={setCurrentPage} />
+      <Component3 ref={header3Ref}  />
+      <ContactUs ref={contactRef} /> 
+        </>
+      }
+      <Route path="/partner" component={PartnersList}>
+
+      </Route> */}
+      {/* <PartnersList /> */}
+      {/* <LayoutSection ref={aboutRef} />
       <Products ref={servicesRef} />
       <Services />
       <Promotions ref={promotionsRef} />
       <Component2 ref={header2Ref} />
       <Component3 ref={header3Ref}  />
-      <ContactUs ref={contactRef} /> 
-      <Footer />
+      <ContactUs ref={contactRef} />  */}
       {/* <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
         <p>

@@ -12,12 +12,14 @@ import Button from "@mui/material/Button";
 import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
 import AdbIcon from "@mui/icons-material/Adb";
+import { useLocation } from "wouter";
 
 const pages = [
   "Home",
   "About Us",
-  "Products & Services",
-  "Promotions",
+  "Products",
+  "Services",
+  "Navek Speaks",
   "Partners",
   "Team",
   "Contact Us",
@@ -28,6 +30,7 @@ const settings = ["Profile", "Account", "Dashboard", "Logout"];
 function NavBar({ onNavigate, refs }) {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
+  const [, setLocation] = useLocation();
 
   const handleOpenNavMenu = (event) => {
     setAnchorElNav(event.currentTarget);
@@ -45,8 +48,9 @@ function NavBar({ onNavigate, refs }) {
   const pageRefMap = {
     "Home": refs.homeRef,
     "About Us": refs.aboutRef,
-    "Products & Services": refs.servicesRef,
-    "Promotions": refs.promotionsRef,
+    "Products": refs.servicesRef,
+    "Services": refs.servicesRef,
+    "Navek Speaks": refs.promotionsRef,
     "Partners": refs.header2Ref,
     "Team": refs.header3Ref,
     "Contact Us": refs.contactRef,
@@ -55,7 +59,32 @@ function NavBar({ onNavigate, refs }) {
   // ✅ Single navigation handler (desktop + mobile)
   const navHandler = (page) => {
     const ref = pageRefMap[page];
-    if (ref) {
+    if(page === 'About Us') {
+      setLocation('/about-us')
+    }
+    else if(page === 'Home') {
+      setLocation('/')
+    }
+    else if(page === 'Products') {
+      setLocation('/products')
+    }
+    else if(page === 'Navek Speaks') {
+      setLocation('/postings');
+    }
+    else if(page === 'Partners') {
+      setLocation('/partners')
+    }
+    else if(page === 'Contact Us') {
+      setLocation('/contact-us')
+    }
+    
+    else if(page === 'Services') {
+      setLocation('/services')
+    }
+    else if(page === 'Team') {
+      setLocation('/team')
+    }
+    else if (ref) {
       onNavigate(ref);
     }
     setAnchorElNav(null); // close mobile menu
@@ -66,24 +95,20 @@ function NavBar({ onNavigate, refs }) {
       <Container maxWidth="xl">
         <Toolbar disableGutters>
           {/* Logo - Desktop */}
-          <AdbIcon sx={{ display: { xs: "none", md: "flex" }, mr: 1 }} />
-          <Typography
-            variant="h6"
-            noWrap
-            sx={{
-              mr: 2,
-              display: { xs: "none", md: "flex" },
-              fontFamily: "monospace",
-              fontWeight: 700,
-              letterSpacing: ".3rem",
-              color: "inherit",
-            }}
-          >
-            LOGO
-          </Typography>
+          
+           <img
+          src="/images/log.png"
+          alt="Logo"
+          style={{ height: 80, marginRight: 16 }}
+          onClick={() => setLocation('/')}
+        />
+      
+
+        
+          
 
           {/* Mobile Menu */}
-          <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
+          <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none", justifyContent: 'flex-end' } }}>
             <IconButton onClick={handleOpenNavMenu} color="inherit">
               <MenuIcon />
             </IconButton>
@@ -105,7 +130,7 @@ function NavBar({ onNavigate, refs }) {
           </Box>
 
           {/* Logo - Mobile */}
-          <AdbIcon sx={{ display: { xs: "flex", md: "none" }, mr: 1 }} />
+          {/* <AdbIcon sx={{ display: { xs: "flex", md: "none" }, mr: 1 }} />
           <Typography
             variant="h5"
             noWrap
@@ -119,7 +144,7 @@ function NavBar({ onNavigate, refs }) {
             }}
           >
             LOGO
-          </Typography>
+          </Typography> */}
 
           {/* Desktop Menu */}
           <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex", justifyContent: 'end' } }}>

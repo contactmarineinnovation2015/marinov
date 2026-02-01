@@ -1,10 +1,12 @@
 import React from "react";
 import { Box, Typography, Link, Stack, IconButton } from "@mui/material";
-import FacebookIcon from "@mui/icons-material/Facebook";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import TwitterIcon from "@mui/icons-material/Twitter";
 import InstagramIcon from "@mui/icons-material/Instagram";
+import { useLocation } from "wouter";
 
 export default function Footer() {
+   const [, setLocation] = useLocation()
   return (
     <Box
       component="footer"
@@ -25,22 +27,23 @@ export default function Footer() {
         mb={2}
         alignItems="center"
       >
-        <Link href="#" color="inherit" underline="hover">Home</Link>
-        <Link href="#" color="inherit" underline="hover">About</Link>
-        <Link href="#" color="inherit" underline="hover">Products & Services</Link>
-        <Link href="#" color="inherit" underline="hover">Contact</Link>
+        <Link onClick={()=>setLocation("/")} href="#" color="inherit" underline="hover">Home</Link>
+        <Link onClick={()=>setLocation("/about-us")} href="#" color="inherit" underline="hover">About Us</Link>
+        <Link href="/products" color="inherit" underline="hover">Products</Link>
+        <Link href="/services" color="inherit" underline="hover">Services</Link>
+        <Link href="/contact-us" color="inherit" underline="hover">Contact</Link>
       </Stack>
 
       {/* Social icons */}
       <Stack direction="row" justifyContent="center" spacing={2} mb={2}>
-        <IconButton color="inherit" href="#"><FacebookIcon /></IconButton>
-        <IconButton color="inherit" href="#"><TwitterIcon /></IconButton>
-        <IconButton color="inherit" href="#"><InstagramIcon /></IconButton>
+        <IconButton color="inherit" ><LinkedInIcon onClick={()=>window.open("https://www.linkedin.com/company/marine-innovation","_blank")} /></IconButton>
+        <IconButton color="inherit" ><TwitterIcon onClick={()=>window.open("https://x.com/Marinov_sg","_blank")} /></IconButton>
+        <IconButton color="inherit" ><InstagramIcon onClick={()=>window.open("https://www.instagram.com/marine.innovation/","_blank")} /></IconButton>
       </Stack>
 
       {/* Copyright */}
       <Typography variant="body2" align="center">
-        &copy; {new Date().getFullYear()} Your Company. All rights reserved.
+        &copy; {new Date().getFullYear()} Marine Innovation . All rights reserved.
       </Typography>
     </Box>
   );

@@ -27,10 +27,11 @@ const DetailsCard = ({detailItem}) => {
                 component="img"
                 image={detailItem.image}
                 alt={detailItem.title}
+                height={338}
             />
             <CardContent>
                 <Typography gutterBottom variant="h5" component="div" style={{color: "#fff", marginTop: 13}}>
-                 {detailItem.title}
+                 {detailItem.title?.slice(0,20)+'...'}
                 </Typography>
                 <Typography variant="body2" style={{color: "#D7D7D7"}} sx={{ color: 'text.secondary' }}>
                  {detailItem.description.slice(0, 200)+'....'}

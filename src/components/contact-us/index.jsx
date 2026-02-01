@@ -13,7 +13,7 @@ import ContactForm from '../util/form';
 import Box from '@mui/material/Box';
 
 
-const detailsCardItems = [{id: 1, title: "Make a Call", desc1: "Telephone: 1234123412", desc2: "Fax: 1234"}, {id: 2, title: "Send Email", desc1: "Sales: sales@email.com", desc2: "Inquiry: inquiries@email.com"}, {id: 3, title: "Visit our Office", desc1: "Address Line 1 Address Line 1", desc2: "Address Line 2 Address Line 2"}]
+const detailsCardItems = [{id: 1, title: "Make a Call", desc1: "Telephone: +6564777737", desc2: "Fax: +6568721800"}, {id: 2, title: "Send Email", desc1: "Sales: sales@marinov.com.sg", desc2: "Inquiry: info@marinov.com.sg"}, {id: 3, title: "Visit our Office", desc1: "194, Pandan Loop, #06-01 196 Pantech Business Hub", desc2: "Singapore 128383"}]
 
 const detailsCard = (detailItem) => {
     return (
@@ -45,7 +45,7 @@ const detailsCard = (detailItem) => {
 const ContactUs = ({ref}) => {
     return (
         <Container style={{py: 4}} ref={ref}>
-            <h1 style={{marginTop: '3rem', color: '#1D546D', textAlign: 'center'}}>Contact Us</h1>
+            <h1 style={{marginTop: '3rem', color: '#1D546D', textAlign: 'center'}}>Search. Click. Connect</h1>
             <Grid container justifyContent={'center'} marginTop={'3rem'}>
                 <Grid size={{xs: 12, md: 6}}>
                 <ContactForm />
@@ -57,5 +57,7 @@ const ContactUs = ({ref}) => {
         </Container>
     );
 }
+
+
 
 export default ContactUs;

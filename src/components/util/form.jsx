@@ -1,24 +1,54 @@
 import React, { useState } from "react";
 import { Box, TextField, Button, Typography, Paper } from "@mui/material";
 import SendIcon from '@mui/icons-material/Send';
+import emailjs from "@emailjs/browser";
+
+
 
 export default function ContactForm() {
+
   const [formData, setFormData] = useState({
-    name: "",
-    contact: "",
+    from_name: "",
+    from_email: "",
     message: "",
   });
+
+    const [status, setStatus] = useState("");
+
+  // const [formData, setFormData] = useState({
+  //   name: "",
+  //   contact: "",
+  //   message: "",
+  // });
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+
+   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    alert("Form submitted!");
-    // Here you can call an API or send data somewhere
+
+    emailjs
+      .send(
+        process.env.REACT_APP_EMAILJS_SERVICE_ID,
+        process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+        formData,
+        process.env.REACT_APP_EMAILJS_PUBLIC_KEY
+      )
+      .then(
+        (result) => {
+          console.log(result.text);
+          setStatus("success");
+          setFormData({ from_name: "", from_email: "", message: "" });
+        },
+        (error) => {
+          console.log(error.text);
+          setStatus("error");
+        }
+      );
   };
+
 
   return (
     <Paper
@@ -40,32 +70,35 @@ export default function ContactForm() {
         {/* Name Field */}
         <TextField
           label="Name"
-          name="name"
-          value={formData.name}
           onChange={handleChange}
           variant="outlined"
           required
           style={{marginTop: 20}}
+          name="from_name"
+        margin="normal"
+        value={formData.from_name}
         />
 
         {/* Contact Field */}
-        <TextField
+        {/* <TextField
           label="Contact"
           name="contact"
           value={formData.contact}
           onChange={handleChange}
           variant="outlined"
           required
-        />
+        /> */}
 
         {/* Contact Field */}
         <TextField
           label="Email"
-          name="email"
-          value={formData.contact}
+          name="from_email"
           onChange={handleChange}
           variant="outlined"
           required
+          margin="normal"
+        value={formData.from_email}
+        type="email"
         />
 
         {/* Message Field */}

@@ -9,13 +9,14 @@ import EmailIcon from '@mui/icons-material/Email';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import CallIcon from '@mui/icons-material/Call';
 import Container from '@mui/material/Container';
+import { useLocation } from 'wouter';
 
 
 const productsData = [
   {
     id: 1,
     title: "Getting Started with React",
-    image: "/images/Partner.png",
+    image: "/images/Wartsila.png",
     description: `React is a popular JavaScript library for building user interfaces.
 It allows developers to create reusable UI components.
 The component-based architecture makes applications easier to maintain.
@@ -25,7 +26,7 @@ React is widely used in modern web development.`
   {
     id: 2,
     title: "Understanding Material UI",
-    image: "/images/Partner.png",
+    image: "/images/vstep.png",
     description: `Material UI is a React component library based on Google's Material Design.
 It provides pre-built components that are customizable and responsive.
 Themes allow you to control colors, typography, and spacing globally.
@@ -35,7 +36,7 @@ It integrates seamlessly with React projects.`
   {
     id: 3,
     title: "Responsive Web Design",
-    image: "/images/Partner.png",
+    image: "/images/Ena.png",
     description: `Responsive design ensures your application works on all screen sizes.
 Layouts automatically adapt to mobile, tablet, and desktop views.
 Using grids and flexible units improves responsiveness.
@@ -45,7 +46,7 @@ Good responsive design improves user experience.`
   {
     id: 4,
     title: "Component Reusability",
-    image: "/images/Partner.png",
+    image: "/images/MEd.png",
     description: `Reusable components reduce duplication across the codebase.
 They help maintain consistency throughout the UI.
 Well-designed components are easier to test and debug.
@@ -62,6 +63,7 @@ const detailsCard = (detailItem) => {
                 component="img"
                 image={detailItem.image}
                 alt={detailItem.title}
+                style={{height: 142}}
             />
         </Card>
     </Grid>
@@ -69,15 +71,17 @@ const detailsCard = (detailItem) => {
 }
 
 const Component2 = ({ref}) => {
+
+const [, setLocation]= useLocation();
+
     return (
         <Container sx={{py: 4}} ref={ref}>
-            <h1 style={{marginTop: '3rem', color: '#1D546D', textAlign: 'center'}}>Our Component 2</h1>
-            <p style={{lineHeight: 1.6, textAlign: 'center', fontWeight: 'bold', color: '#456882'}}>Deployment makes your application available to users. Build tools optimize the app for production. <br/> Platforms like Netlify and Vercel simplify deployment.</p>
+            <h1 style={{marginTop: '3rem', color: '#1D546D', textAlign: 'center'}}>Our Trusted Partners</h1>
             <Grid container spacing={2} marginTop={'3rem'}>
                 {productsData.map((detailsCardItem) => detailsCard(detailsCardItem))}
             </Grid>
             <CardActions sx={{ justifyContent: "center" }}>
-                <Button variant="contained" style={{backgroundColor: '#456882', borderWidth: 3, fontWeight: 'bold', marginTop: '6rem'}}>{`View More Component >`}</Button>
+                <Button onClick={() =>  setLocation('/partners')} variant="contained" style={{backgroundColor: '#456882', borderWidth: 3, fontWeight: 'bold', marginTop: '6rem'}}>{`View More Partners >`}</Button>
             </CardActions>
         </Container>
     );
